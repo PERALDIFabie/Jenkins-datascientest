@@ -61,6 +61,8 @@ stages {
       mkdir .kube
       ls
       cat $KUBECONFIG > .kube/config
+      kubectl config current-context
+      kubectl get namespace dev || kubectl create namespace dev
       cp fastapi/values.yaml values.yml
       cat values.yml
       sed -i "s+tag.*+tag: ${DOCKER_TAG}+g" values.yml
@@ -83,7 +85,7 @@ stages {
       cp fastapi/values.yaml values.yml
       cat values.yml
       sed -i "s+tag.*+tag: ${DOCKER_TAG}+g" values.yml
-      helm upgrade --install app fastapi --values=values.yml --namespace staging
+      helm upgrade --install app fastapi --values=values.yml --namespace staging --create-namespace
       '''
       }
     }
@@ -107,7 +109,7 @@ stages {
           cp fastapi/values.yaml values.yml
           cat values.yml
           sed -i "s+tag.*+tag: ${DOCKER_TAG}+g" values.yml
-          helm upgrade --install app fastapi --values=values.yml --namespace prod
+          helm upgrade --install app fastapi --values=values.yml --namespace prod --create-namespace
           '''
         }
       }
